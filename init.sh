@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# init.sh — Verificación del paquete frontend
 set -u
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[0;33m'; NC='\033[0m'
 ok()   { printf "${GREEN}[OK]${NC}    %s\n" "$1"; }
@@ -28,17 +27,17 @@ try:
     packages = set(data.get("packages") or [])
     in_progress = [f for f in data["features"] if f.get("status") == "in_progress"]
     if len(in_progress) > 1:
-        print(f"[FAIL]  {len(in_progress)} features in_progress (máximo 1)")
+        print(f"[FAIL]  {len(in_progress)} features in_progress (maximo 1)")
         sys.exit(1)
     for f in data["features"]:
         if f.get("status") not in valid:
-            print(f"[FAIL]  Estado inválido feature {f['id']}: {f.get('status')}")
+            print(f"[FAIL]  Estado invalido feature {f['id']}: {f.get('status')}")
             sys.exit(1)
         pkg = f.get("package")
         if pkg and packages and pkg not in packages:
-            print(f"[FAIL]  package inválido feature {f['id']}: {pkg}")
+            print(f"[FAIL]  package invalido feature {f['id']}: {pkg}")
             sys.exit(1)
-    pkg_note = f"packages: {', '.join(sorted(packages))}" if packages else "packages: pendiente (define en specs/PROJECT.md)"
+    pkg_note = f"packages: {', '.join(sorted(packages))}" if packages else "packages: pendiente"
     print(f"[OK]    feature_list.json ({len(data['features'])} features, {pkg_note})")
 except Exception as e:
     print(f"[FAIL]  feature_list.json: {e}")
@@ -47,30 +46,32 @@ PY
 [ $? -ne 0 ] && EXIT_CODE=1
 
 echo ""
-echo "── 3. Gates de stack (si existen) ─────────────────────"
-FOUND_GATES=0
-# Node/pnpm/npm
+echo "── 3. Gates de stack Angular ───────────────────────────"
 if [ -f "package.json" ] && command -v node >/dev/null 2>&1; then
-  FOUND_GATES=1
-  if [ -f "pnpm-lock.yaml" ] && command -v pnpm >/dev/null 2>&1; then
-    pnpm run lint 2>&1 | tail -3 && ok "pnpm lint OK" || { fail "pnpm lint FALLÓ"; EXIT_CODE=1; }
-    pnpm run build 2>&1 | tail -3 && ok "pnpm build OK" || { fail "pnpm build FALLÓ"; EXIT_CODE=1; }
-    pnpm test --run 2>&1 | tail -3 && ok "pnpm test OK" || { warn "pnpm test: revisar"; }
+  if [ ! -d "node_modules" ]; then
+    warn "node_modules ausente — ejecutando npm install"
+    npm install --legacy-peer-deps 2>&1 | tail -3
   fi
+
+  echo "==> ng lint"
+  npx ng lint 2>&1 | tail -5 && ok "ng lint OK" || { fail "ng lint FALLO"; EXIT_CODE=1; }
+
+  echo "==> tsc --noEmit"
+  npx tsc --noEmit 2>&1 | tail -5 && ok "tsc OK" || { fail "tsc FALLO"; EXIT_CODE=1; }
+
+  echo "==> ng test (headless, single run)"
+  npx ng test --watch=false --browsers=ChromeHeadless 2>&1 | tail -10 && ok "ng test OK" || { fail "ng test FALLO"; EXIT_CODE=1; }
+
+  echo "==> ng build (production)"
+  npx ng build --configuration production 2>&1 | tail -5 && ok "ng build OK" || { fail "ng build FALLO"; EXIT_CODE=1; }
+else
+  warn "Sin scaffold de codigo Angular"
 fi
-# Python/uv
-if [ -f "pyproject.toml" ] && (command -v uv >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1); then
-  FOUND_GATES=1
-  uv run ruff check . 2>&1 | tail -3 && ok "ruff OK" || { fail "ruff FALLÓ"; EXIT_CODE=1; }
-  uv run mypy . 2>&1 | tail -3 && ok "mypy OK" || { fail "mypy FALLÓ"; EXIT_CODE=1; }
-  uv run pytest 2>&1 | tail -3 && ok "pytest OK" || { fail "pytest FALLÓ"; EXIT_CODE=1; }
-fi
-[ $FOUND_GATES -eq 0 ] && warn "Sin scaffold de código — normal en template nuevo; el architect define el stack."
 
 echo ""
 echo "── 4. Resumen ──────────────────────────────────────────"
 if [ $EXIT_CODE -eq 0 ]; then
-  ok "Paquete frontend listo. Siguiente: Claude Code → «define el spec del proyecto»."
+  ok "Paquete frontend listo."
 else
   fail "Paquete frontend NO listo. Corrige antes de avanzar."
 fi
