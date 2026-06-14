@@ -1,7 +1,7 @@
 {
   "project": "frontend",
-  "description": "Paquete frontend del workspace casadex-app.",
-  "packages": [],
+  "description": "PWA Angular + Ionic — Bitácora del Hogar. Gestión integral del hogar: documentos, estancias, mantenimiento y gastos.",
+  "packages": ["app"],
   "rules": {
     "one_feature_at_a_time": true,
     "spec_before_implementation": true,
@@ -22,11 +22,154 @@
       "title": "Definir spec del paquete frontend",
       "package": null,
       "description": "Primera tarea: el architect rellena specs/PROJECT.md (visión, stack, capas) y siembra packages[] + roadmap en feature_list.json.",
+      "spec": "specs/PROJECT.md",
+      "acceptance": [
+        "specs/PROJECT.md describe el stack, capas y roadmap del paquete frontend",
+        "docs/architecture.md actualizado con diagrama de capas, estructura de carpetas y principios",
+        "feature_list.json con packages[] = [\"app\"] y features del MVP en status pending"
+      ],
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "name": "scaffold",
+      "title": "Scaffold del proyecto Angular + Ionic",
+      "package": "app",
+      "description": "Inicializar el proyecto Angular+Ionic con la estructura de carpetas acordada, configuración PWA, routing con lazy loading, HttpClient, JwtInterceptor y tema visual base.",
+      "spec": "specs/002-scaffold/spec.md",
+      "acceptance": [
+        "CA-1: `ng serve` arranca sin errores en consola del navegador ni errores de compilación TypeScript",
+        "CA-2: Los 5 tabs (Inicio, Estancias, Documentos, Mantenimiento, Gastos) son navegables y muestran texto de stub identificativo sin errores de routing",
+        "CA-3: Las rutas /auth/login y /auth/register son accesibles y muestran sus stubs sin el layout de tabs",
+        "CA-4: Acceder a / redirige automáticamente a /app/home",
+        "CA-5 [G-S2 OBLIGATORIO]: El JwtInterceptor solo añade Authorization: Bearer cuando req.url.startsWith(environment.apiUrl); peticiones a URLs externas salen sin el header — verificado por unit test",
+        "CA-6: Las peticiones a /auth/* que devuelven 401 no activan el flujo de refresh; el error se propaga tal cual — verificado por unit test",
+        "CA-7 [G-S5 OBLIGATORIO]: Ante múltiples 401 simultáneos, el interceptor realiza exactamente una llamada a /auth/refresh; las demás peticiones se encolan y se reintentan con el nuevo token — verificado por unit test con dos peticiones concurrentes",
+        "CA-8: Si el refresh devuelve error, el interceptor redirige a /auth/login sin reintentar — verificado por unit test",
+        "CA-9: En build de producción, ngsw-worker.js está presente en dist/ y Lighthouse reporta la app como registrable e instalable",
+        "CA-10: Las custom properties de color del tema Bitácora son inspeccionables en :root; la tab activa muestra el color pizarra (--color-secondary)",
+        "CA-11: La fuente Plus Jakarta Sans es visible en Computed > font-family de DevTools para el texto del layout",
+        "CA-12: Los cuatro comandos de init.sh (ng lint, tsc --noEmit, ng test, ng build --configuration production) terminan con código de salida 0"
+      ],
+      "status": "spec_ready"
+    },
+    {
+      "id": 3,
+      "name": "auth_ui",
+      "title": "Autenticación — Login y Registro",
+      "package": "app",
+      "description": "Pantallas de login y registro de usuario. Almacenamiento seguro del JWT. Guards de ruta que protegen las secciones autenticadas y redirigen al login si el token no existe o ha expirado.",
       "spec": null,
       "acceptance": [
-        "specs/PROJECT.md describe el stack, capas y roadmap de este paquete",
-        "docs/architecture.md actualizado con el diagrama y convenciones acordadas",
-        "feature_list.json con packages[] y features del MVP en status pending"
+        "Un usuario puede registrarse con email + contraseña y queda autenticado al instante",
+        "Un usuario registrado puede iniciar sesión y acceder a los tabs principales",
+        "Intentar acceder a una ruta protegida sin token redirige a /auth/login",
+        "El token se almacena de forma segura (no en localStorage sin cifrar) y se limpia al cerrar sesión"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "homes_management",
+      "title": "Gestión de hogares y selector de hogar activo",
+      "package": "app",
+      "description": "Crear y renombrar hogares. Selector de hogar activo en el header que propaga el contexto a toda la app via HomeContextService. Gestión básica de miembros (invitar, eliminar).",
+      "spec": null,
+      "acceptance": [
+        "Un usuario puede crear un hogar y este queda seleccionado como activo",
+        "El selector de hogar en el header muestra el nombre del hogar activo y permite cambiar entre hogares",
+        "Al cambiar el hogar activo, todos los listados de la app se actualizan para mostrar datos del nuevo hogar",
+        "Un usuario puede invitar a otro miembro por email y eliminarlo de la lista de miembros"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "rooms_and_items",
+      "title": "Estancias e ítems (Inventario y Wishlist)",
+      "package": "app",
+      "description": "Lista de estancias del hogar activo. Al acceder a una estancia, pestañas Inventario (COMPRADO) y Wishlist (WISHLIST). Formularios de alta, edición y borrado de ítems con nombre, precio, enlace e imagen opcional.",
+      "spec": null,
+      "acceptance": [
+        "El usuario ve la lista de estancias del hogar activo y puede crear una nueva estancia",
+        "Al entrar en una estancia, las pestañas Inventario y Wishlist muestran sus ítems respectivos",
+        "El usuario puede dar de alta un ítem en cualquiera de las dos pestañas con nombre, precio, enlace y notas",
+        "El usuario puede editar y eliminar un ítem existente"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "documents",
+      "title": "Documentos y garantías",
+      "package": "app",
+      "description": "Listado filtrable de documentos del hogar (garantías, contratos, escrituras, seguros). Subida de archivo o enlace externo. Detalle del documento con fecha de vencimiento y alerta visual cuando se acerca.",
+      "spec": null,
+      "acceptance": [
+        "El usuario ve el listado de documentos del hogar activo y puede filtrarlo por tipo",
+        "El usuario puede añadir un documento subiendo un archivo (PDF/imagen) o pegando un enlace externo",
+        "Los documentos con fecha de vencimiento en los próximos 30 días muestran un indicador visual de alerta",
+        "El usuario puede ver el detalle de un documento y eliminarlo"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "maintenance_tasks",
+      "title": "Tareas de mantenimiento preventivo",
+      "package": "app",
+      "description": "Lista de tareas recurrentes del hogar con frecuencia en meses y fecha de última ejecución. Indicadores de estado: al día, por vencer (≤ 30 días) y vencida. Acción de marcar como realizada.",
+      "spec": null,
+      "acceptance": [
+        "El usuario ve la lista de tareas del hogar con su indicador de estado (al día / por vencer / vencida)",
+        "El usuario puede crear una tarea con nombre, descripción y frecuencia en meses",
+        "La acción «marcar como realizada» actualiza la fecha de última ejecución y recalcula el estado",
+        "El usuario puede editar y eliminar una tarea existente"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "expenses_templates",
+      "title": "Gastos — Plantillas de gastos recurrentes",
+      "package": "app",
+      "description": "CRUD de plantillas de gastos fijos (recurring_expenses): nombre, importe esperado, día de cobro del mes y categoría. Base para prever los cobros mensuales.",
+      "spec": null,
+      "acceptance": [
+        "El usuario puede crear una plantilla de gasto con nombre, importe, día de cobro y categoría",
+        "El listado de plantillas muestra todas las del hogar activo con su importe y día de cobro",
+        "El usuario puede editar y eliminar una plantilla existente",
+        "La suma de importes de todas las plantillas se muestra como total mensual previsto"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "name": "expenses_transactions",
+      "title": "Gastos — Transacciones y historial mensual",
+      "package": "app",
+      "description": "Registro de transacciones de gasto reales (expenses): vinculadas a una plantilla o independientes. Estado pagado/pendiente. Historial agrupado por mes y vista de próximos vencimientos.",
+      "spec": null,
+      "acceptance": [
+        "El usuario puede registrar una transacción real vinculada a una plantilla o de forma independiente",
+        "El historial muestra las transacciones agrupadas por mes con suma total mensual",
+        "El usuario puede marcar una transacción como pagada o pendiente",
+        "La vista «Próximos» lista los gastos que vencen en los próximos 30 días ordenados por fecha"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "name": "dashboard",
+      "title": "Dashboard — Inicio y resumen",
+      "package": "app",
+      "description": "Pantalla de inicio que agrega en un vistazo las tareas de mantenimiento próximas o vencidas y los gastos que vencen en los próximos 30 días del hogar activo.",
+      "spec": null,
+      "acceptance": [
+        "El dashboard muestra las tareas con estado «vencida» y «por vencer» del hogar activo",
+        "El dashboard muestra los gastos (transacciones pendientes) que vencen en los próximos 30 días",
+        "Al pulsar sobre un elemento del dashboard el usuario navega a su sección correspondiente",
+        "Si no hay elementos pendientes, el dashboard muestra un estado vacío informativo"
       ],
       "status": "pending"
     }

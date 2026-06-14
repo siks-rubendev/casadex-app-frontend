@@ -14,7 +14,16 @@
 
 ## Stack de este paquete
 
-<!-- A definir en la primera sesión con «define el spec del proyecto» -->
+- **Framework:** Angular (latest) + Ionic Framework
+- **Componentes:** Angular Standalone Components (sin NgModule)
+- **Estado:** Angular Signals + RxJS para HTTP
+- **Auth:** JWT Bearer token vía `JwtInterceptor`; refresh silencioso
+- **PWA:** `@angular/pwa` + Service Worker (shell cache)
+- **Tema visual:** "Bitácora" — terracota `#E07A5F`, pizarra `#3D405B`, crema `#FAF7F2`, fuente Plus Jakarta Sans
+- **Accesibilidad:** WCAG 2.1 AA (auditado por el agente `accessibility`)
+- **i18n:** Solo ES en MVP, preparado para multi-idioma
+- **Tests:** Jest (unit); E2E diferido a post-MVP
+- **Límite de upload en UI:** 10 MB (validación client-side)
 
 ## Reglas específicas
 
