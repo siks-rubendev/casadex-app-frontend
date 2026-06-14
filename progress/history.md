@@ -14,6 +14,13 @@
 - **Resumen:** una línea de qué se entregó
 ```
 
+### 2026-06-14 — Feature 3: auth_ui (`app`)
+
+- **Report:** [progress/impl_003-auth_ui.md](./impl_003-auth_ui.md)
+- **Manual:** [progress/manual_003-auth_ui.md](./manual_003-auth_ui.md)
+- **Review:** [progress/review_003-auth_ui.md](./review_003-auth_ui.md) (APPROVED)
+- **Resumen:** Autenticación UI completa: pantallas login/registro con ReactiveForm, AuthService con Signal + refresh silencioso via APP_INITIALIZER, authGuard/guestGuard, JwtInterceptor con withCredentials y exclusión de rutas públicas de auth del Bearer, WCAG 2.1 AA, 40 tests en verde.
+
 ### 2026-06-14 — Feature 2: scaffold (`app`)
 
 - **Report:** [progress/impl_002-scaffold.md](./impl_002-scaffold.md)

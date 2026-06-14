@@ -61,14 +61,26 @@
       "title": "Autenticación — Login y Registro",
       "package": "app",
       "description": "Pantallas de login y registro de usuario. Almacenamiento seguro del JWT. Guards de ruta que protegen las secciones autenticadas y redirigen al login si el token no existe o ha expirado.",
-      "spec": null,
+      "spec": "specs/003-auth_ui/spec.md",
       "acceptance": [
-        "Un usuario puede registrarse con email + contraseña y queda autenticado al instante",
-        "Un usuario registrado puede iniciar sesión y acceder a los tabs principales",
-        "Intentar acceder a una ruta protegida sin token redirige a /auth/login",
-        "El token se almacena de forma segura (no en localStorage sin cifrar) y se limpia al cerrar sesión"
+        "CA-1 [RF-1]: Un usuario nuevo puede registrarse con nombre, email y contraseña (>= 8 chars) válidos; tras el envío la app navega a /app/home y authService.accessToken() devuelve una cadena no nula",
+        "CA-2 [RF-2]: Un usuario registrado puede iniciar sesión con sus credenciales; tras el envío la app navega a /app/home y authService.accessToken() devuelve una cadena no nula",
+        "CA-3 [RF-3]: El formulario de login muestra error inline y mantiene el botón deshabilitado si el email no tiene formato válido o si algún campo está vacío",
+        "CA-4 [RF-3]: El formulario de registro muestra error inline si la contraseña tiene menos de 8 caracteres; el botón permanece deshabilitado hasta que todos los campos sean válidos",
+        "CA-5 [RF-4]: Al introducir credenciales incorrectas en login, aparece un IonToast con el mensaje genérico 'Credenciales incorrectas. Revisa tu email y contraseña.' sin revelar si el email existe",
+        "CA-6 [RF-4]: Al intentar registrarse con un email ya existente, aparece un IonToast con el mensaje 'No se pudo crear la cuenta. Inténtalo de nuevo.'",
+        "CA-7 [RF-5]: Acceder a /app/home sin token en memoria redirige a /auth/login",
+        "CA-8 [RF-5, RF-6]: Al recargar la página con una cookie de refresh válida, la app recupera el access token silenciosamente y muestra la ruta protegida sin pasar por login",
+        "CA-9 [RF-5]: Si la cookie de refresh ha expirado o es inválida, la recarga de página redirige al usuario a /auth/login",
+        "CA-10 [RF-7]: Al ejecutar logout, authService.accessToken() pasa a null, la app navega a /auth/login y se llama a POST /auth/logout con el Bearer token",
+        "CA-11 [RF-8]: Un usuario con token válido que navega a /auth/login o /auth/register es redirigido a /app/home",
+        "CA-12 [RF-9]: El campo de email usa type='email' y el campo de contraseña usa type='password' en ambos formularios",
+        "CA-13 [RF-10]: Cada input tiene aria-label o label asociado; los mensajes de error están enlazados con aria-describedby; al abrir login/registro el foco recae sobre el primer campo",
+        "CA-14 [Seguridad]: authService.accessToken() devuelve null tras recargar la página sin cookie de refresh válida; localStorage y sessionStorage no contienen ningún token JWT",
+        "CA-15 [Seguridad]: Las peticiones a /auth/* llevan withCredentials: true — verificable en el panel de red del navegador",
+        "CA-16 [Scaffold CA-5]: El JwtInterceptor no añade Authorization: Bearer a peticiones fuera de environment.apiUrl — verificado por unit test existente"
       ],
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 4,
