@@ -1,0 +1,31 @@
+{
+  "project": "frontend",
+  "workspace": "casadex-app",
+  "template": "harness-package",
+  "packages": [],
+  "agents": {
+    "core": [
+      "leader",
+      "architect",
+      "explorer",
+      "implementer",
+      "guard",
+      "reviewer"
+    ],
+    "optional": {
+      "ui-interpreter": true,
+      "accessibility": true
+    },
+    "enabled": [
+      "leader",
+      "architect",
+      "explorer",
+      "implementer",
+      "guard",
+      "reviewer",
+      "ui-interpreter",
+      "accessibility"
+    ]
+  },
+  "created": "2026-06-14"
+}

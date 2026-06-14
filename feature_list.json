@@ -1,0 +1,34 @@
+{
+  "project": "frontend",
+  "description": "Paquete frontend del workspace casadex-app.",
+  "packages": [],
+  "rules": {
+    "one_feature_at_a_time": true,
+    "spec_before_implementation": true,
+    "require_tests_to_close": true,
+    "valid_status": [
+      "pending",
+      "spec_ready",
+      "in_progress",
+      "done",
+      "blocked"
+    ],
+    "status_flow": "pending -> (architect genera spec) -> (guard audita spec) -> spec_ready -> (humano aprueba) -> in_progress -> (implementer) -> (guard audita codigo) -> (reviewer aprueba) -> done"
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "define_project_spec",
+      "title": "Definir spec del paquete frontend",
+      "package": null,
+      "description": "Primera tarea: el architect rellena specs/PROJECT.md (visión, stack, capas) y siembra packages[] + roadmap en feature_list.json.",
+      "spec": null,
+      "acceptance": [
+        "specs/PROJECT.md describe el stack, capas y roadmap de este paquete",
+        "docs/architecture.md actualizado con el diagrama y convenciones acordadas",
+        "feature_list.json con packages[] y features del MVP en status pending"
+      ],
+      "status": "pending"
+    }
+  ]
+}

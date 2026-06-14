@@ -1,0 +1,22 @@
+{
+  "$schema_comment": "Hooks del paquete. El harness los ejecuta automáticamente.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./init.sh > /tmp/harness_frontend.log 2>&1 && echo '[harness] init.sh OK' || (echo '[harness] init.sh FALLÓ — revisa /tmp/harness_frontend.log' && tail -20 /tmp/harness_frontend.log)",
+            "description": "Verifica el paquete al cerrar la sesión."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(./init.sh)",
+      "Bash(./scripts/*)"
+    ]
+  }
+}
