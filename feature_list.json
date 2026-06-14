@@ -1,7 +1,9 @@
 {
   "project": "frontend",
   "description": "PWA Angular + Ionic — Bitácora del Hogar. Gestión integral del hogar: documentos, estancias, mantenimiento y gastos.",
-  "packages": ["app"],
+  "packages": [
+    "app"
+  ],
   "rules": {
     "one_feature_at_a_time": true,
     "spec_before_implementation": true,
@@ -51,7 +53,7 @@
         "CA-11: La fuente Plus Jakarta Sans es visible en Computed > font-family de DevTools para el texto del layout",
         "CA-12: Los cuatro comandos de init.sh (ng lint, tsc --noEmit, ng test, ng build --configuration production) terminan con código de salida 0"
       ],
-      "status": "spec_ready"
+      "status": "done"
     },
     {
       "id": 3,

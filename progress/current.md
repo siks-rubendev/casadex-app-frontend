@@ -1,8 +1,8 @@
-# Sesión actual — frontend
+# Sesión actual
 
 - **Feature en curso:** _ninguna_
-- **Última cerrada:** —
+- **Última cerrada:** 2 — scaffold (`done`)
 
 ## Próximo paso
 
-«define el spec del proyecto» (feature 1 — `define_project_spec`)
+«genera el spec de la feature 3» (`auth_ui`)
