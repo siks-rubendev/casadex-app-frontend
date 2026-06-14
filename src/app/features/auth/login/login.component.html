@@ -1,0 +1,80 @@
+<ion-content class="ion-padding auth-content">
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="auth-logo" aria-hidden="true">🏠</div>
+      <h1 class="auth-title">Bitácora del Hogar</h1>
+      <p class="auth-subtitle">Tu hogar, todo en orden</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ion-item>
+        <ion-label position="floating">Correo electrónico</ion-label>
+        <ion-input
+          #emailInput
+          id="login-email"
+          type="email"
+          formControlName="email"
+          aria-label="Correo electrónico"
+          autocomplete="email"
+          [attr.aria-describedby]="(emailControl?.invalid && emailControl?.touched) ? 'login-email-error' : null"
+          [attr.aria-invalid]="emailControl?.invalid && emailControl?.touched"
+        ></ion-input>
+      </ion-item>
+      @if (emailControl?.invalid && emailControl?.touched) {
+        <div
+          id="login-email-error"
+          class="error-message"
+          aria-live="polite"
+        >
+          @if (emailControl?.errors?.['required']) {
+            <span>El correo electrónico es requerido.</span>
+          }
+          @if (emailControl?.errors?.['email']) {
+            <span>Introduce un email válido.</span>
+          }
+        </div>
+      }
+
+      <ion-item>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          aria-label="Contraseña"
+          autocomplete="current-password"
+          [attr.aria-describedby]="(passwordControl?.invalid && passwordControl?.touched) ? 'login-password-error' : null"
+          [attr.aria-invalid]="passwordControl?.invalid && passwordControl?.touched"
+        ></ion-input>
+      </ion-item>
+      @if (passwordControl?.invalid && passwordControl?.touched) {
+        <div
+          id="login-password-error"
+          class="error-message"
+          aria-live="polite"
+        >
+          <span>La contraseña es requerida.</span>
+        </div>
+      }
+
+      <ion-button
+        expand="block"
+        color="primary"
+        type="submit"
+        class="auth-button"
+        [disabled]="form.invalid || loading()"
+      >
+        @if (loading()) {
+          <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+        } @else {
+          <span>Iniciar sesión</span>
+        }
+      </ion-button>
+    </form>
+
+    <div class="auth-link">
+      <span>¿No tienes cuenta? </span>
+      <a routerLink="/auth/register">Regístrate</a>
+    </div>
+  </div>
+</ion-content>

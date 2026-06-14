@@ -19,9 +19,17 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  // 2. Inyectar token si existe
+  // 1b. withCredentials: true para peticiones a /auth/* (cookies de refresh)
+  if (req.url.includes('/auth/')) {
+    req = req.clone({ withCredentials: true });
+  }
+
+  // 2. Inyectar token solo en rutas protegidas (G-C1: excluir rutas públicas de auth)
+  const AUTH_PUBLIC_PATHS = ['/auth/login', '/auth/register', '/auth/refresh'];
+  const isPublicAuthRoute = AUTH_PUBLIC_PATHS.some(path => req.url.includes(path));
+
   const token = auth.accessToken();
-  const authReq = token
+  const authReq = (token && !isPublicAuthRoute)
     ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
     : req;
 

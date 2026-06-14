@@ -85,6 +85,32 @@ describe('JwtInterceptor', () => {
     req.flush([]);
   });
 
+  // Test 1b (G-C1): Does NOT add Bearer for public auth routes (/auth/login, /auth/register, /auth/refresh)
+  it('NO deberia aniadir Authorization: Bearer en rutas publicas de auth', (done) => {
+    authService.accessToken.set('test-token-123');
+
+    const publicPaths = [
+      'http://localhost:8000/auth/login',
+      'http://localhost:8000/auth/register',
+      'http://localhost:8000/auth/refresh'
+    ];
+    let completed = 0;
+
+    publicPaths.forEach(url => {
+      http.post(url, {}).subscribe({
+        next: () => {
+          completed++;
+          if (completed === publicPaths.length) { done(); }
+        },
+        error: done.fail
+      });
+
+      const req = httpMock.expectOne(url);
+      expect(req.request.headers.has('Authorization')).toBeFalse();
+      req.flush({});
+    });
+  });
+
   // Test 2 (RF-5): Does NOT add Bearer for external URLs
   it('NO deberia aniadir Authorization: Bearer cuando la URL es externa', (done) => {
     authService.accessToken.set('test-token-123');

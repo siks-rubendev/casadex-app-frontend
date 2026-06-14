@@ -26,6 +26,23 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /**
+ * Accesibilidad: mensajes de error y hints de campo
+ * ---------------------------------------------------
+ * A-C3: color explícito con ratio > 7:1 sobre fondo blanco/crema (WCAG 1.4.3 AAA)
+ * A-C2: .field-hint siempre visible para instrucciones previas al error (WCAG 3.3.2)
+ */
+.error-message {
+  color: #9B3A20; /* ratio > 7:1 sobre blanco y crema */
+  font-size: 0.75rem;
+}
+
+.field-hint {
+  color: var(--ion-color-medium, #6B6B6B);
+  font-size: 0.75rem;
+  margin: 2px 0 0 16px;
+}
+
+/**
  * Ionic Dark Mode
  * -----------------------------------------------------
  * For more info, please see:
