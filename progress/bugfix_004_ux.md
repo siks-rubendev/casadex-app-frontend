@@ -1,0 +1,1 @@
+UX fixes en header (feature 4): (1) HeaderComponent reemplaza botón ⚙ invisible por icono person-circle-outline con ActionSheet que ofrece "Mis hogares", "Cerrar sesión" (destructive, llama auth.logout$()) y "Cancelar"; (2) HomePickerComponent añade max-width:180px + text-overflow:ellipsis al chip para evitar que nombres largos empujen el título; (3) tsc --noEmit: 0 errores.
