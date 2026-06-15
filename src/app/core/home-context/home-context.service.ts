@@ -64,6 +64,14 @@ export class HomeContextService {
     });
   }
 
+  /** Resets all home state. Call this on logout or before a new user logs in. */
+  clearState(): void {
+    this._homes.set([]);
+    this._activeHome.set(null);
+    this._currentUserId.set(null);
+    localStorage.removeItem(ACTIVE_HOME_KEY);
+  }
+
   /** Changes the active home and persists the choice to localStorage. */
   setActiveHome(homeId: string): void {
     const home = this._homes().find(h => h.id === homeId);

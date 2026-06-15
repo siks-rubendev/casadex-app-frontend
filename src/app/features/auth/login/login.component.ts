@@ -18,6 +18,7 @@ import {
   ToastController
 } from '@ionic/angular/standalone';
 import { AuthService } from '../../../core/auth/auth.service';
+import { HomeContextService } from '../../../core/home-context/home-context.service';
 
 @Component({
   selector: 'app-login',
@@ -43,6 +44,7 @@ export class LoginComponent implements AfterViewInit {
 
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly homeCtx = inject(HomeContextService);
   private readonly router = inject(Router);
   private readonly toastController = inject(ToastController);
 
@@ -81,11 +83,14 @@ export class LoginComponent implements AfterViewInit {
 
     const { email, password } = this.form.value as { email: string; password: string };
 
+    this.homeCtx.clearState();
     this.authService.login$({ email, password }).subscribe({
       next: () => {
-        this.loading.set(false);
-        this.form.enable();
-        this.router.navigate(['/app/home']);
+        this.homeCtx.loadHomes().then(() => {
+          this.loading.set(false);
+          this.form.enable();
+          this.router.navigate(['/app/home']);
+        });
       },
       error: async () => {
         this.loading.set(false);

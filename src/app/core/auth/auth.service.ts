@@ -10,6 +10,7 @@ import {
   TokenResponse,
   UserResponse
 } from './auth.model';
+import { HomeContextService } from '../home-context/home-context.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -24,6 +25,7 @@ export class AuthService {
 
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
+  private readonly homeCtx = inject(HomeContextService);
 
   private get apiUrl(): string {
     return environment.apiUrl;
@@ -63,11 +65,12 @@ export class AuthService {
       .pipe(
         tap(() => {
           this.accessToken.set(null);
+          this.homeCtx.clearState();
           this.router.navigate(['/auth/login']);
         }),
         catchError(_err => {
-          // Even on error, clear the local token and redirect
           this.accessToken.set(null);
+          this.homeCtx.clearState();
           this.router.navigate(['/auth/login']);
           return of(undefined as void);
         })
