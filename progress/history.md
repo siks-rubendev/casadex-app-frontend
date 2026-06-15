@@ -14,6 +14,13 @@
 - **Resumen:** una línea de qué se entregó
 ```
 
+### 2026-06-15 — Feature 4: homes_management (`app`)
+
+- **Report:** [progress/impl_004-homes_management.md](./impl_004-homes_management.md)
+- **Manual:** [progress/manual_004-homes_management.md](./manual_004-homes_management.md)
+- **Review:** [progress/review_004-homes_management.md](./review_004-homes_management.md) (APPROVED)
+- **Resumen:** Gestión de hogares y selector activo: HomeContextService con Signals + localStorage, HomePickerComponent en header, CreateHomeModal, HomesManagementPage, HomeMembersComponent (invitar/expulsar/salir), routing /app/settings/homes, WCAG 2.1 AA auditado, 97 tests en verde.
+
 ### 2026-06-14 — Feature 3: auth_ui (`app`)
 
 - **Report:** [progress/impl_003-auth_ui.md](./impl_003-auth_ui.md)

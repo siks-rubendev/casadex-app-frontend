@@ -88,14 +88,14 @@
       "title": "Gestión de hogares y selector de hogar activo",
       "package": "app",
       "description": "Crear y renombrar hogares. Selector de hogar activo en el header que propaga el contexto a toda la app via HomeContextService. Gestión básica de miembros (invitar, eliminar).",
-      "spec": null,
+      "spec": "specs/004-homes_management/spec.md",
       "acceptance": [
         "Un usuario puede crear un hogar y este queda seleccionado como activo",
         "El selector de hogar en el header muestra el nombre del hogar activo y permite cambiar entre hogares",
         "Al cambiar el hogar activo, todos los listados de la app se actualizan para mostrar datos del nuevo hogar",
         "Un usuario puede invitar a otro miembro por email y eliminarlo de la lista de miembros"
       ],
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 5,
