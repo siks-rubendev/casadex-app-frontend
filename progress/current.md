@@ -1,8 +1,8 @@
 # Sesión actual
 
 - **Feature en curso:** _ninguna_
-- **Última cerrada:** 4 — homes_management (`done`)
+- **Última cerrada:** 5 — design_system (`done`)
 
 ## Próximo paso
 
-«genera el spec de la feature 5» (`rooms_and_items`)
+«genera el spec de la feature 6» (`rooms_and_items`)

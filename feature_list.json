@@ -99,6 +99,27 @@
     },
     {
       "id": 5,
+      "name": "design_system",
+      "title": "Guía de estilos — Warm Home Hybrid Design System",
+      "package": "app",
+      "description": "Rediseño visual completo de la app aplicando el Design System 'Warm Home Hybrid'. Definición de tokens de color, tipografía, espaciado y radios en variables CSS y tailwind.config. Actualización de los componentes globales (layout, botones, inputs, cards, chips, iconos, barras de progreso) para cumplir el vocabulario visual: terracota primario, teal secundario, fondo lino, tipografía Quicksand + Nunito Sans, radios altos y sombras ambientales suaves.",
+      "spec": "specs/005-design_system/spec.md",
+      "acceptance": [
+        "CA-1: Las variables CSS del tema Warm Home Hybrid (colores, tipografía, espaciado, radios) están definidas en :root y reemplazan las del tema anterior. Verificable: inspeccionar :root en DevTools; deben aparecer --color-primary: #9f4122, --color-secondary: #006a63, --color-surface: #fff8f6, --color-on-surface: #231916, --spacing-md: 16px, --radius-full: 9999px. No debe aparecer ninguna variable del tema anterior.",
+        "CA-2: La fuente Quicksand se usa en todos los headlines (h1-h4) y la fuente Nunito Sans en body, labels e inputs — verificable en DevTools > Elements > Computed > font-family.",
+        "CA-3: Los colores primario (#9f4122), secundario (#006a63), surface (#fff8f6) y on-surface (#231916) son los únicos activos en el tema; el comando grep -r '#E07A5F\\|#3D405B\\|#FAF7F2\\|Plus Jakarta Sans' src/ devuelve cero resultados.",
+        "CA-4: Las cuatro pantallas implementadas (login en /auth/login, registro en /auth/register, lista de hogares en /app/settings/homes, selector de hogar en el header) muestran el nuevo estilo sin errores visuales ni de compilación.",
+        "CA-5: Los botones primarios (ion-button[color='primary']) tienen border-radius: 9999px, gradiente vertical de #9f4122 a #7f2a0d, y en :active aplican transform: scale(0.98) y box-shadow: inset 0 2px 4px rgba(0,0,0,0.2).",
+        "CA-6: Los inputs usan estilo Filled: ion-item que envuelve ion-input tiene --background: var(--color-surface-container) (#feeae4) y border-radius: 12px — verificable en DevTools > Computed.",
+        "CA-7: Las cards (ion-card) muestran border-radius >= 16px y box-shadow: 0 4px 20px rgba(159,65,34,0.10) — verificable en DevTools > Computed.",
+        "CA-8: Los chips (ion-chip) y badges (ion-badge) tienen border-radius: 9999px y el ratio de contraste texto/fondo supera 4.5:1 (WCAG AA) — verificable con DevTools Accessibility.",
+        "CA-9: ng lint, tsc --noEmit y ng build --configuration production terminan con código de salida 0.",
+        "CA-10: La app pasa la auditoría de contraste WCAG 2.1 AA para todos los pares de color listados en el spec §7, con especial atención a los pares marcados como límite (on-primary-container/primary-container y on-secondary-container/secondary-container)."
+      ],
+      "status": "done"
+    },
+    {
+      "id": 6,
       "name": "rooms_and_items",
       "title": "Estancias e ítems (Inventario y Wishlist)",
       "package": "app",
@@ -113,7 +134,7 @@
       "status": "pending"
     },
     {
-      "id": 6,
+      "id": 7,
       "name": "documents",
       "title": "Documentos y garantías",
       "package": "app",
@@ -128,7 +149,7 @@
       "status": "pending"
     },
     {
-      "id": 7,
+      "id": 8,
       "name": "maintenance_tasks",
       "title": "Tareas de mantenimiento preventivo",
       "package": "app",
@@ -143,7 +164,7 @@
       "status": "pending"
     },
     {
-      "id": 8,
+      "id": 9,
       "name": "expenses_templates",
       "title": "Gastos — Plantillas de gastos recurrentes",
       "package": "app",
@@ -158,7 +179,7 @@
       "status": "pending"
     },
     {
-      "id": 9,
+      "id": 10,
       "name": "expenses_transactions",
       "title": "Gastos — Transacciones y historial mensual",
       "package": "app",
@@ -173,7 +194,7 @@
       "status": "pending"
     },
     {
-      "id": 10,
+      "id": 11,
       "name": "dashboard",
       "title": "Dashboard — Inicio y resumen",
       "package": "app",

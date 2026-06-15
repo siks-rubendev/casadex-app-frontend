@@ -34,3 +34,10 @@
 - **Manual:** [progress/manual_002-scaffold.md](./manual_002-scaffold.md)
 - **Review:** [progress/review_002-scaffold.md](./review_002-scaffold.md) (APPROVED)
 - **Resumen:** Scaffold Angular 20 + Ionic 8 PWA: estructura `core/features/layout/shared/`, JwtInterceptor funcional con whitelist dominio y anti-bucle refresh, tema "Bitácora" con tokens WCAG AA corregidos, Service Worker, 5 tests en verde.
+
+### 2026-06-15 — Feature 5: design_system (`app`)
+
+- **Report:** [progress/impl_005-design_system.md](./impl_005-design_system.md)
+- **Manual:** [progress/manual_005-design_system.md](./manual_005-design_system.md)
+- **Review:** [progress/review_005-design_system.md](./review_005-design_system.md) (APPROVED)
+- **Resumen:** Reemplazo completo del tema "Bitácora" por el Design System "Warm Home Hybrid": 40+ tokens CSS, tipografía Quicksand + Nunito Sans, botones pill con gradiente, inputs Filled, cards con sombra terracota, chips/badges pill, migración de 5 componentes con colores hardcodeados del tema anterior. WCAG 2.1 AA auditado. ng lint + tsc + ng build en verde.
