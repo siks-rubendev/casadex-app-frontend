@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import {
   IonHeader,
   IonToolbar,
-  IonTitle,
+  IonButtons,
   IonButton,
   IonIcon,
   ActionSheetController
@@ -16,29 +16,39 @@ import { AuthService } from '../../core/auth/auth.service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [IonHeader, IonToolbar, IonTitle, IonButton, IonIcon, HomePickerComponent],
+  imports: [IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, HomePickerComponent],
   template: `
     <ion-header>
-      <ion-toolbar color="primary">
-        <app-home-picker slot="start"></app-home-picker>
-        <ion-title class="header-title">Bitácora del Hogar</ion-title>
-        <ion-button
-          slot="end"
-          fill="clear"
-          color="light"
-          (click)="openUserMenu()"
-          aria-label="Menú de usuario"
-        >
-          <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
-        </ion-button>
+      <ion-toolbar color="primary" mode="md">
+        <ion-buttons slot="start">
+          <app-home-picker></app-home-picker>
+        </ion-buttons>
+        <span class="header-title" aria-hidden="true">Bitácora del Hogar</span>
+        <ion-buttons slot="end">
+          <ion-button
+            fill="clear"
+            color="light"
+            (click)="openUserMenu()"
+            aria-label="Menú de usuario"
+          >
+            <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
   `,
   styles: [`
     .header-title {
+      flex: 1;
+      text-align: center;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      padding: 0 8px;
+      min-width: 0;
     }
   `]
 })

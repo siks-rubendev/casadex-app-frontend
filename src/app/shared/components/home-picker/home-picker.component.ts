@@ -28,7 +28,7 @@ import { CreateHomeModalComponent } from '../create-home-modal/create-home-modal
   `,
   styles: [`
     ion-chip {
-      max-width: 180px;
+      max-width: 130px;
     }
     ion-label {
       overflow: hidden;
