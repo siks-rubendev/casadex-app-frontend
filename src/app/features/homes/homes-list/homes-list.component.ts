@@ -70,11 +70,11 @@ import { CreateHomeModalComponent } from '../../../shared/components/create-home
     <ion-content class="ion-padding">
       @if (homeContext.homes().length === 0) {
         <div class="empty-state">
-          <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="56" fill="none" stroke="#E07A5F" stroke-width="4" opacity="0.3"/>
-            <path d="M60 30 L90 58 L90 90 L30 90 L30 58 Z" fill="none" stroke="#E07A5F" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M45 90 L45 68 L75 68 L75 90" fill="none" stroke="#E07A5F" stroke-width="3"/>
-            <path d="M30 58 L60 30 L90 58" fill="none" stroke="#E07A5F" stroke-width="3" stroke-linejoin="round"/>
+          <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="color: var(--color-primary)">
+            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4" opacity="0.3"/>
+            <path d="M60 30 L90 58 L90 90 L30 90 L30 58 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M45 90 L45 68 L75 68 L75 90" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M30 58 L60 30 L90 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
           </svg>
           <p class="empty-text">Aún no tienes ningún hogar</p>
           <ion-button fill="solid" color="primary" (click)="openCreateModal()">
@@ -90,7 +90,6 @@ import { CreateHomeModalComponent } from '../../../shared/components/create-home
                 <h2>{{ home.name }}</h2>
               </ion-label>
               <ion-badge
-                color="dark"
                 slot="end"
               >
                 {{ getUserRole(home) === 'ADMIN' ? 'Admin' : 'Miembro' }}

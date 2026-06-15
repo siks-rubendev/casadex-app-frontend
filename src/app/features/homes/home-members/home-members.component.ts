@@ -91,7 +91,6 @@ interface HomeDetailResponse {
                 }
               </ion-label>
               <ion-badge
-                color="dark"
                 slot="end"
               >
                 {{ member.role === 'ADMIN' ? 'Admin' : 'Miembro' }}
@@ -165,7 +164,7 @@ interface HomeDetailResponse {
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: #5c5f6e;
+      color: var(--color-on-surface-variant);
       padding: 1rem 0 0.25rem;
     }
     .avatar-initial {
@@ -174,7 +173,7 @@ interface HomeDetailResponse {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #3D405B;
+      background: var(--color-secondary);
       color: white;
       font-weight: 600;
       font-size: 1rem;

@@ -20,7 +20,6 @@ import { CreateHomeModalComponent } from '../create-home-modal/create-home-modal
     <ion-chip
       [attr.aria-label]="'Hogar activo: ' + (homeContext.activeHome()?.name ?? 'Sin hogar') + '. Pulsa para cambiar.'"
       (click)="openPicker()"
-      color="light"
     >
       <ion-icon name="home-outline" aria-hidden="true"></ion-icon>
       <ion-label>{{ homeContext.activeHome()?.name ?? 'Sin hogar' }}</ion-label>

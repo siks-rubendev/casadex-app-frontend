@@ -1,79 +1,145 @@
-// Tema "Bitacora del Hogar"
+// Tema "Warm Home Hybrid"
 // =====================================================
-// Colores principales
+// Design System basado en Material You derivado de terracota oscuro #9F4122
+// Secundario teal profundo #006A63, superficies lino cálido #FFF8F6
+// Tipografía: Quicksand (headlines) + Nunito Sans (body)
+
 :root {
-  --ion-color-primary: #E07A5F;
-  --ion-color-primary-rgb: 224, 122, 95;
-  --ion-color-primary-contrast: #2D2D2D;   /* oscuro sobre terracota: ratio ~5.5:1 (WCAG AA) */
-  --ion-color-primary-contrast-rgb: 45, 45, 45;
-  --ion-color-primary-shade: #C4624A;
-  --ion-color-primary-tint: #F2A08E;
+  // -------------------------------------------------------
+  // Tokens de color — superficies
+  // -------------------------------------------------------
+  --color-surface:                      #fff8f6;
+  --color-surface-dim:                  #e9d6d1;
+  --color-surface-bright:               #fff8f6;
+  --color-surface-container-lowest:     #ffffff;
+  --color-surface-container-low:        #fff1ed;
+  --color-surface-container:            #feeae4;
+  --color-surface-container-high:       #f8e4df;
+  --color-surface-container-highest:    #f2ded9;
+  --color-on-surface:                   #231916;
+  --color-on-surface-variant:           #56423c;
+  --color-inverse-surface:              #392e2b;
+  --color-inverse-on-surface:           #ffede8;
+  --color-outline:                      #89726b;
+  --color-outline-variant:              #ddc0b8;
+  --color-surface-tint:                 #9f4122;
+  --color-surface-variant:              #f2ded9;
 
-  --ion-color-secondary: #3D405B;
-  --ion-color-secondary-rgb: 61, 64, 91;
-  --ion-color-secondary-contrast: #ffffff;
-  --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #2D2F43;
-  --ion-color-secondary-tint: #6B6F8C;
+  // -------------------------------------------------------
+  // Tokens de color — primario (terracota oscuro)
+  // -------------------------------------------------------
+  --color-primary:                      #9f4122;
+  --color-on-primary:                   #ffffff;
+  --color-primary-container:            #ff8a65;
+  --color-on-primary-container:         #752305;
+  --color-inverse-primary:              #ffb59e;
 
-  --ion-color-tertiary: #81B29A;
-  --ion-color-tertiary-rgb: 129, 178, 154;
-  --ion-color-tertiary-contrast: #2D2D2D;  /* oscuro sobre salvia: ratio ~6.5:1 (WCAG AA) */
-  --ion-color-tertiary-contrast-rgb: 45, 45, 45;
+  // -------------------------------------------------------
+  // Tokens de color — secundario (teal profundo)
+  // -------------------------------------------------------
+  --color-secondary:                    #006a63;
+  --color-on-secondary:                 #ffffff;
+  --color-secondary-container:          #8bf1e6;
+  --color-on-secondary-container:       #006f67;
 
-  // Accent / success
-  --ion-color-success: #81B29A;
-  --ion-color-success-rgb: 129, 178, 154;
-  --ion-color-success-contrast: #2D2D2D;   /* oscuro sobre salvia: ratio ~6.5:1 (WCAG AA) */
-  --ion-color-success-contrast-rgb: 45, 45, 45;
-  --ion-color-success-shade: #6a9480;
-  --ion-color-success-tint: #9dc0ae;
+  // -------------------------------------------------------
+  // Tokens de color — terciario (dorado oscuro)
+  // -------------------------------------------------------
+  --color-tertiary:                     #735c00;
+  --color-on-tertiary:                  #ffffff;
+  --color-tertiary-container:           #cca620;
+  --color-on-tertiary-container:        #4d3d00;
 
-  // Warning
-  --ion-color-warning: #F2CC8F;
-  --ion-color-warning-rgb: 242, 204, 143;
-  --ion-color-warning-contrast: #2D2D2D;
-  --ion-color-warning-contrast-rgb: 45, 45, 45;
-  --ion-color-warning-shade: #d4b27c;
-  --ion-color-warning-tint: #f4d69c;
+  // -------------------------------------------------------
+  // Tokens de color — error
+  // -------------------------------------------------------
+  --color-error:                        #ba1a1a;
+  --color-on-error:                     #ffffff;
+  --color-error-container:              #ffdad6;
+  --color-on-error-container:           #93000a;
 
-  // Danger
-  --ion-color-danger: #E07A5F;
-  --ion-color-danger-rgb: 224, 122, 95;
-  --ion-color-danger-contrast: #2D2D2D;    /* oscuro sobre terracota: ratio ~5.5:1 (WCAG AA) */
-  --ion-color-danger-contrast-rgb: 45, 45, 45;
-  --ion-color-danger-shade: #C4624A;
-  --ion-color-danger-tint: #F2A08E;
+  // -------------------------------------------------------
+  // Tokens fijos
+  // -------------------------------------------------------
+  --color-primary-fixed:                #ffdbd0;
+  --color-primary-fixed-dim:            #ffb59e;
+  --color-on-primary-fixed:             #3a0b00;
+  --color-on-primary-fixed-variant:     #7f2a0d;
 
-  // Background y superficie
-  --ion-background-color: #FAF7F2;
-  --ion-background-color-rgb: 250, 247, 242;
-  --ion-item-background: #FFFFFF;
-  --ion-card-background: #FFFFFF;
+  --color-secondary-fixed:              #8ef4e9;
+  --color-secondary-fixed-dim:          #71d7cd;
+  --color-on-secondary-fixed:           #00201d;
+  --color-on-secondary-fixed-variant:   #00504a;
 
-  // Texto
-  --ion-text-color: #2D2D2D;
-  --ion-text-color-rgb: 45, 45, 45;
-  --ion-color-text-muted: #6B6B6B;
+  --color-tertiary-fixed:               #ffe087;
+  --color-tertiary-fixed-dim:           #ebc23e;
+  --color-on-tertiary-fixed:            #241a00;
+  --color-on-tertiary-fixed-variant:    #574500;
 
-  // Tipografia
-  --ion-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  // -------------------------------------------------------
+  // Alias de background / on-background
+  // -------------------------------------------------------
+  --color-background:                   #fff8f6;
+  --color-on-background:                #231916;
 
-  // Forma y espacio
-  --ion-border-radius: 16px;
+  // -------------------------------------------------------
+  // Tokens de espaciado
+  // -------------------------------------------------------
+  --spacing-xs:          4px;
+  --spacing-sm:          12px;
+  --spacing-md:          16px;
+  --spacing-lg:          24px;
+  --spacing-xl:          32px;
+  --spacing-xxl:         48px;
+  --spacing-container:   20px;
 
-  // Tokens semanticos propios (no de Ionic)
-  --color-primary: #E07A5F;
-  --color-primary-shade: #C4624A;
-  --color-primary-tint: #F2A08E;
-  --color-secondary: #3D405B;
-  --color-secondary-tint: #6B6F8C;
-  --color-accent: #81B29A;
-  --color-warning: #F2CC8F;
-  --color-danger: #E07A5F;
-  --color-background: #FAF7F2;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F0EDE8;
-  --color-text: #2D2D2D;
-  --color-text-muted: #6B6B6B;
+  // -------------------------------------------------------
+  // Tokens de radio de borde
+  // -------------------------------------------------------
+  --radius-sm:      0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md:      0.75rem;
+  --radius-lg:      1rem;
+  --radius-xl:      1.5rem;
+  --radius-full:    9999px;
+
+  // -------------------------------------------------------
+  // Mapeo a variables Ionic
+  // -------------------------------------------------------
+  --ion-background-color:                 #fff8f6;
+  --ion-background-color-rgb:             255, 248, 246;
+  --ion-text-color:                       #231916;
+  --ion-text-color-rgb:                   35, 25, 22;
+
+  --ion-color-primary:                    #9f4122;
+  --ion-color-primary-rgb:                159, 65, 34;
+  --ion-color-primary-contrast:           #ffffff;
+  --ion-color-primary-contrast-rgb:       255, 255, 255;
+  --ion-color-primary-shade:              #7f2a0d;
+  --ion-color-primary-tint:               #ffb59e;
+
+  --ion-color-secondary:                  #006a63;
+  --ion-color-secondary-rgb:              0, 106, 99;
+  --ion-color-secondary-contrast:         #ffffff;
+  --ion-color-secondary-contrast-rgb:     255, 255, 255;
+  --ion-color-secondary-shade:            #00504a;
+  --ion-color-secondary-tint:             #8bf1e6;
+
+  --ion-color-danger:                     #ba1a1a;
+  --ion-color-danger-rgb:                 186, 26, 26;
+  --ion-color-danger-contrast:            #ffffff;
+  --ion-color-danger-contrast-rgb:        255, 255, 255;
+  --ion-color-danger-shade:               #93000a;
+  --ion-color-danger-tint:                #ffdad6;
+
+  --ion-color-success:                    #006a63;
+  --ion-color-success-rgb:                0, 106, 99;
+
+  --ion-color-warning:                    #735c00;
+  --ion-color-warning-rgb:                115, 92, 0;
+
+  --ion-item-background:                  #feeae4;
+  --ion-card-background:                  #ffffff;
+  --ion-font-family:                      'Nunito Sans', system-ui, sans-serif;
+  --ion-border-radius:                    1rem;
 }
