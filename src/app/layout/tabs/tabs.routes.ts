@@ -34,6 +34,23 @@ export const TABS_ROUTES: Routes = [
           import('../../features/expenses/expenses.routes')
             .then(m => m.EXPENSES_ROUTES)
       },
+      {
+        path: 'settings',
+        children: [
+          {
+            path: 'homes',
+            loadComponent: () =>
+              import('../../features/homes/homes-list/homes-list.component')
+                .then(m => m.HomesManagementPage)
+          },
+          {
+            path: 'homes/:id/members',
+            loadComponent: () =>
+              import('../../features/homes/home-members/home-members.component')
+                .then(m => m.HomeMembersComponent)
+          }
+        ]
+      },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
   }

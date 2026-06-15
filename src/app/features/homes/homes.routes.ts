@@ -1,9 +1,7 @@
 import { Routes } from '@angular/router';
 
-export const HOMES_ROUTES: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('./homes-list/homes-list.component').then(m => m.HomesListComponent)
-  }
-];
+/**
+ * Homes routes are now loaded directly from tabs.routes.ts under /app/settings/.
+ * This file is kept for backward compatibility and exports an empty route array.
+ */
+export const HOMES_ROUTES: Routes = [];

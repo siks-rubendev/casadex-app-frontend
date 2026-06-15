@@ -1,16 +1,13 @@
 import { Component } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent } from '@ionic/angular/standalone';
+import { HeaderComponent } from '../../layout/header/header.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar],
+  imports: [IonContent, HeaderComponent],
   template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Inicio (stub)</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <app-header></app-header>
     <ion-content>
       <p>Dashboard (stub)</p>
     </ion-content>
