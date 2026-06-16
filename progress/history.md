@@ -41,3 +41,10 @@
 - **Manual:** [progress/manual_005-design_system.md](./manual_005-design_system.md)
 - **Review:** [progress/review_005-design_system.md](./review_005-design_system.md) (APPROVED)
 - **Resumen:** Reemplazo completo del tema "Bitácora" por el Design System "Warm Home Hybrid": 40+ tokens CSS, tipografía Quicksand + Nunito Sans, botones pill con gradiente, inputs Filled, cards con sombra terracota, chips/badges pill, migración de 5 componentes con colores hardcodeados del tema anterior. WCAG 2.1 AA auditado. ng lint + tsc + ng build en verde.
+
+### 2026-06-16 — Feature 7: documents (`app`)
+
+- **Report:** [progress/impl_007-documents.md](./impl_007-documents.md)
+- **Manual:** [progress/manual_007-documents.md](./manual_007-documents.md)
+- **Review:** [progress/review_007-documents.md](./review_007-documents.md) (APPROVED)
+- **Resumen:** Feature completa de Documentos y Garantías: DocumentsService (CRUD + descarga Blob autenticada), DocumentsListPage con filtro local IonSegment + badges de caducidad + reactividad a hogar activo, DocumentDetailPage con descarga autenticada + edición + eliminación, DocumentUploadModal con modo archivo (validación extensión+MIME+10 MB) y modo enlace externo (validación https://), WCAG 2.1 AA (contraste badge ámbar resuelto, aria-busy/aria-label en spinners), 42 tests en verde, guard_code APPROVED, init.sh verde.
